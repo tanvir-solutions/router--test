@@ -2,28 +2,29 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 
-import { createBrowserRouter } from "react-router";
+import { createHashRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import Root from './Componant/Root/Root';
 import Users from './Componant/Users/Users';
 import Home from './Componant/Home/Home';
-const router = createBrowserRouter([
+
+const router = createHashRouter([
   {
     path: "/",
     Component: Root,
-    children:[
-      { index: true, Component: Home},
+    children: [
+      { index: true, Component: Home },
       {
-        path: 'Users',
-        loader:() =>fetch('https://jsonplaceholder.typicode.com/users'),
-        Component: Users
-      }
-    ]
+        path: 'users',
+        loader: () => fetch('https://jsonplaceholder.typicode.com/users'),
+        Component: Users,
+      },
+    ],
   },
 ]);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-   <RouterProvider router={router} />
+    <RouterProvider router={router} />
   </StrictMode>,
 )
