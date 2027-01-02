@@ -3,7 +3,8 @@
 const Home = () => {
     return (
         <div className="font-bold mt-10">
-           Our Home 
+           <h1>That is Home</h1>
+
         </div>
     );
 };
