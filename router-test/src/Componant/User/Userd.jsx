@@ -6,9 +6,9 @@ const Userd = ({ userPromise }) => {
 
   return (
     <div className="mt-2 text-sm">
-      <p>Phone: {phone}</p>
-      <p>Website: {website}</p>
-      <p>Company: {company?.name}</p>
+      <p>Phone : {phone}</p>
+      <p>Website : {website}</p>
+      <p>Company : {company?.name}</p>
     </div>
   );
 };
